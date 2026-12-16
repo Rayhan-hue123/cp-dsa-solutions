@@ -1,7 +1,8 @@
 /*
  * Problem: Rearrange Array Elements by Sign (Equal positives & negatives, even n)
- * Approach: Separate positive and negative elements while preserving order,
- *           then place positives at even indices and negatives at odd indices.
+ * Approach: Single-pass placement using even indices (0, 2, 4, ...) for non-negative
+ *           numbers and odd indices (1, 3, 5, ...) for negative numbers while
+ *           preserving relative order.
  * Time Complexity: O(n)
  * Space Complexity: O(n)
  */
@@ -12,22 +13,21 @@ using ll = long long;
 
 vector<ll> rearrangeArray(vector<ll>& arr) {
     int n = (int)arr.size();
-    vector<ll> pos, neg;
+    vector<ll> ans(n, 0);
+    int posIndex = 0;
+    int negIndex = 1;
 
     for (int i = 0; i < n; i++) {
-        if (arr[i] > 0) {
-            pos.push_back(arr[i]);
+        if (arr[i] < 0) {
+            ans[negIndex] = arr[i];
+            negIndex += 2;
         } else {
-            neg.push_back(arr[i]);
+            ans[posIndex] = arr[i];
+            posIndex += 2;
         }
     }
 
-    for (int i = 0; i < n / 2; i++) {
-        arr[2 * i] = pos[i];
-        arr[2 * i + 1] = neg[i];
-    }
-
-    return arr;
+    return ans;
 }
 
 int main() {
