@@ -1,11 +1,24 @@
-// Longest Consecutive Sequence (Hash Set)
-// Time: O(n) average, O(n^2) worst case | Space: O(n)
+/*
+ * Problem: Longest Consecutive Sequence (Hash Set)
+ * Approach: Insert all elements into an unordered_set, then only expand
+ *           consecutive streaks starting from elements with no predecessor
+ *           (x - 1 not present).
+ * Time Complexity:  O(n) average, O(n^2) worst case
+ * Space Complexity: O(n)
+ * Edge Cases:
+ *   - Empty array (n == 0): returns 0
+ *   - Duplicates: collapsed automatically by unordered_set
+ */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <unordered_set>
+#include <vector>
+
 using namespace std;
 using ll = long long;
 
-int consecutive(vector<int>& nums) {
+int consecutive(vector<int> &nums) {
     int n = static_cast<int>(nums.size());
     if (n == 0) {
         return 0;
@@ -14,7 +27,7 @@ int consecutive(vector<int>& nums) {
     int longest = 1;
     unordered_set<int> st;
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
         st.insert(nums[i]);
     }
 
@@ -24,7 +37,7 @@ int consecutive(vector<int>& nums) {
             int x = it;
             while (st.find(x + 1) != st.end()) {
                 x = x + 1;
-                cnt++;
+                ++cnt;
             }
             longest = max(longest, cnt);
         }
@@ -44,16 +57,17 @@ int main() {
 
     int n;
     if (!(cin >> n) || n <= 0) {
-        cout << 0 << '\n';
+        cout << 0 << "\n";
         return 0;
     }
 
     vector<int> nums(n);
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
         cin >> nums[i];
     }
 
     int ans = consecutive(nums);
-    cout << ans << '\n';
+    cout << ans << "\n";
+
     return 0;
 }
